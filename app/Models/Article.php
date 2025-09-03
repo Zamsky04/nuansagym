@@ -24,7 +24,8 @@ class Article extends Model
         'meta_keywords',
         'views',
         'is_active',
-        'author_id'
+        'author_id',
+        'status' // Tambahkan status
     ];
 
     protected $casts = [
@@ -302,6 +303,14 @@ class Article extends Model
     public function isActive()
     {
         return $this->is_active;
+    }
+
+    /**
+     * Check if the article is published.
+     */
+    public function isPublished(): bool
+    {
+        return $this->status === 'published';
     }
 
     /**
